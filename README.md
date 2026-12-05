@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hajnina/paseo-linux-arm64?style=flat-square&color=161616&label=release"></a>
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hajnina/paseo-linux-arm64?style=flat-square&color=555555&label=release"></a>
   <a href="../../releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/hajnina/paseo-linux-arm64/total?style=flat-square&color=8a8a8a&label=downloads"></a>
-  <a href="../../actions/workflows/nightly.yml"><img alt="Nightly build" src="https://img.shields.io/github/actions/workflow/status/hajnina/paseo-linux-arm64/nightly.yml?style=flat-square&label=nightly&color=161616"></a>
+  <a href="../../actions/workflows/nightly.yml"><img alt="Nightly build" src="https://img.shields.io/github/actions/workflow/status/hajnina/paseo-linux-arm64/nightly.yml?style=flat-square&label=nightly&color=555555"></a>
   <img alt="Platform" src="https://img.shields.io/badge/linux-arm64%20%7C%20aarch64-8a8a8a?style=flat-square">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-161616?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-555555?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Paseo-arm64.AppImage"><img alt="Download AppImage" src="https://img.shields.io/badge/Download-AppImage-161616?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="../../releases/latest/download/Paseo-arm64.AppImage"><img alt="Download AppImage" src="https://img.shields.io/badge/Download-AppImage-555555?style=for-the-badge&logo=linux&logoColor=white"></a>
   <a href="../../releases/latest"><img alt="Download deb" src="https://img.shields.io/badge/Download-.deb-8a8a8a?style=for-the-badge&logo=debian&logoColor=white"></a>
   <a href="../../releases/latest"><img alt="Download rpm" src="https://img.shields.io/badge/Download-.rpm-8a8a8a?style=for-the-badge&logo=fedora&logoColor=white"></a>
 </p>
