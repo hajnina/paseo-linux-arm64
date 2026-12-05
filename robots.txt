@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hajnina.github.io/paseo-linux-arm64/sitemap.xml
