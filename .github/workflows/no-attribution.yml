@@ -1,0 +1,47 @@
+name: No AI attribution
+
+# Fails if a commit message or the PR title/description carries AI attribution
+# (Co-Authored-By: Claude, "Generated with Claude Code", anthropic noreply, ...).
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check commits and PR text
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          set -u
+          pat='co-authored-by:.*(claude|anthropic|copilot|chatgpt|openai|gemini)|generated (with|by).*(claude|copilot|chatgpt|gemini)|noreply@anthropic\.com|claude\.com/claude-code|claude\.ai/code'
+          fail=0
+          if [ -n "${HEAD_SHA}" ]; then range="$BASE_SHA..$HEAD_SHA"
+          elif [ "${BEFORE_SHA#0000000}" != "$BEFORE_SHA" ]; then range="$PUSH_SHA~1..$PUSH_SHA"
+          else range="$BEFORE_SHA..$PUSH_SHA"; fi
+          for c in $(git rev-list "$range" 2>/dev/null); do
+            if git log -1 --format='%an <%ae>%n%cn <%ce>%n%B' "$c" | grep -qiE "$pat"; then
+              echo "::error::Commit $c carries AI attribution"; git log -1 --format=%B "$c" | grep -iE "$pat" || true; fail=1
+            fi
+          done
+          if printf '%s\n%s\n' "${PR_TITLE:-}" "${PR_BODY:-}" | grep -qiE "$pat"; then
+            echo "::error::PR title/description carries AI attribution"; fail=1
+          fi
+          [ "$fail" = 0 ] && echo "clean"
+          exit "$fail"
