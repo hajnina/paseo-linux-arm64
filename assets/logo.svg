@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Paseo arm64">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#161616"/>
+  <g stroke="#8a8a8a" stroke-width="5" stroke-linecap="round">
+    <path d="M44 14v10M64 14v10M84 14v10M44 104v10M64 104v10M84 104v10M14 44h10M14 64h10M14 84h10M104 44h10M104 64h10M104 84h10"/>
+  </g>
+  <rect x="28" y="28" width="72" height="72" rx="14" fill="#fff"/>
+  <path d="M64 44v28m0 0-13-13m13 13 13-13" fill="none" stroke="#161616" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 84h36" stroke="#161616" stroke-width="8" stroke-linecap="round"/>
+</svg>
