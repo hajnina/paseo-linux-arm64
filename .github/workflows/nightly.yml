@@ -112,6 +112,29 @@ jobs:
         env:
           DAY: ${{ steps.up.outputs.day }}
 
+      - name: Default to CPU compositing on Linux arm64 (fixes ghosted, doubled text)
+        if: steps.up.outputs.skip != 'true'
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require("fs");
+          const f = "packages/desktop/src/main.ts";
+          const src = fs.readFileSync(f, "utf8");
+          const anchor = "const electronFlags = process.env.PASEO_ELECTRON_FLAGS?.trim();";
+          if (src.split(anchor).length !== 2) throw new Error("PASEO_ELECTRON_FLAGS anchor not found exactly once in main.ts; upstream changed, update this patch");
+          const patched = [
+            "// arm64 Linux patch (paseo-linux-arm64): with GPU compositing on Qualcomm/Adreno + Wayland the",
+            "// window shows ghosted, doubled text. Default to CPU compositing; set PASEO_ELECTRON_FLAGS= (empty)",
+            "// to opt out, or to your own flags to replace this default.",
+            'const defaultElectronFlags = process.platform === "linux" && process.arch === "arm64" ? "--disable-gpu-compositing" : "";',
+            "const electronFlags = (process.env.PASEO_ELECTRON_FLAGS ?? defaultElectronFlags).trim();",
+          ].join("\n");
+          fs.writeFileSync(f, src.replace(anchor, () => patched));
+          NODE
+          git diff --stat
+          grep -n -B1 -A1 "defaultElectronFlags" packages/desktop/src/main.ts
+
       - name: Install dependencies
         if: steps.up.outputs.skip != 'true'
         working-directory: upstream

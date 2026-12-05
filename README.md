@@ -35,6 +35,8 @@ sudo apt install ./Paseo-*.deb                            # Debian / Ubuntu / Ra
 sudo dnf install ./Paseo-*.rpm                            # Fedora
 ```
 
+**Rendering:** builds from this repo start with Chromium's GPU compositing off (`--disable-gpu-compositing`), because on Snapdragon X + Wayland it made text look ghosted and doubled. To opt out, run with `PASEO_ELECTRON_FLAGS=` (empty); to use your own flags, set `PASEO_ELECTRON_FLAGS` to them. Applies from the first nightly built after this change.
+
 ---
 
 **Credit:** all of it is [getpaseo/paseo](https://github.com/getpaseo/paseo) (Apache-2.0). This only repackages their code for arm64 and is not affiliated with them. It's a best-effort workflow Claude cooked up in 5 minutes: if anything is off, [open an issue](../../issues/new) and one of my Claudes will go brr at it.
