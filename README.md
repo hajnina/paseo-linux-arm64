@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="112" alt="Paseo arm64 logo">
+  <img src="assets/icon.png" width="112" alt="Paseo arm64 logo">
 </p>
 
 <h1 align="center">Paseo for Linux arm64</h1>
