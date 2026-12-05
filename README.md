@@ -35,8 +35,6 @@ sudo apt install ./Paseo-*.deb                            # Debian / Ubuntu / Ra
 sudo dnf install ./Paseo-*.rpm                            # Fedora
 ```
 
-The app auto-updates from this repo's releases.
-
 ---
 
 **Credit:** all of it is [getpaseo/paseo](https://github.com/getpaseo/paseo) (Apache-2.0). This only repackages their code for arm64 and is not affiliated with them. It's a best-effort workflow Claude cooked up in 5 minutes: if anything is off, [open an issue](../../issues/new) and one of my Claudes will go brr at it.

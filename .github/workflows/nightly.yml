@@ -146,7 +146,6 @@ jobs:
           Unofficial nightly **Linux arm64 (aarch64)** build of [${UPSTREAM}](https://github.com/${UPSTREAM}) at commit \`${{ steps.up.outputs.sha }}\` ([view](https://github.com/${UPSTREAM}/commit/${{ steps.up.outputs.sha }})).
 
           Install: AppImage (\`chmod +x\` and run), \`.deb\` (\`sudo apt install ./Paseo-*.deb\`), \`.rpm\`, or \`.tar.gz\`. Verify with \`SHA256SUMS.txt\`.
-          Installed copies auto-update from this repository's latest release.
           NOTES
           gh release create "${{ steps.up.outputs.tag }}" out/* \
             -R "$GITHUB_REPOSITORY" \
