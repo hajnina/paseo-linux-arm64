@@ -1,0 +1,164 @@
+name: Nightly arm64 build
+
+# Builds the latest upstream getpaseo/paseo `main` for Linux arm64 (aarch64)
+# and publishes it as a release of THIS repository. The built app's auto-updater
+# is re-pointed at this repository, so installed copies update from here.
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Upstream branch, tag or sha to build (default: main)"
+        required: false
+        default: "main"
+      force:
+        description: "Build even if this upstream commit was already released"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: getpaseo/paseo
+  ONNXRUNTIME_NODE_INSTALL: skip
+  EP_GH_IGNORE_TIME: "true"
+  USE_SYSTEM_FPM: "true"
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  nightly:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - name: Resolve upstream commit
+        id: up
+        run: |
+          set -euo pipefail
+          ref="${{ github.event.inputs.upstream_ref || 'main' }}"
+          sha="$(git ls-remote "https://github.com/${UPSTREAM}.git" "$ref" "refs/heads/$ref" "refs/tags/$ref" | awk 'NR==1{print $1}')"
+          if [ -z "$sha" ]; then sha="$ref"; fi # allow a raw sha
+          short="${sha:0:7}"
+          day="$(date -u +%Y%m%d)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "tag=nightly-$day-$short" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event.inputs.force }}" != "true" ] && \
+             gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' | grep -q -- "-$short\$"; then
+            echo "Upstream $short already released; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch upstream source
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          git init upstream
+          cd upstream
+          git remote add origin "https://github.com/${UPSTREAM}.git"
+          git fetch --depth 1 origin "${{ steps.up.outputs.sha }}"
+          git checkout --detach FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        if: steps.up.outputs.skip != 'true'
+        with:
+          node-version: "22"
+
+      - name: System packages (rpm + fpm for the deb/rpm targets)
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm ruby ruby-dev build-essential libarchive-tools fakeroot
+          sudo gem install --no-document fpm
+
+      - name: Point the auto-updater at this repository and set the version
+        if: steps.up.outputs.skip != 'true'
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require("fs");
+          // 1. electron-builder bakes `publish` into app-update.yml, which is
+          //    what electron-updater reads at runtime.
+          const yml = "packages/desktop/electron-builder.yml";
+          let t = fs.readFileSync(yml, "utf8");
+          const before = t;
+          t = t.replace(/^(\s*)owner: getpaseo\s*$/m, `$1owner: ${process.env.GITHUB_REPOSITORY_OWNER}`)
+               .replace(/^(\s*)repo: paseo\s*$/m, `$1repo: ${process.env.GITHUB_REPOSITORY.split("/")[1]}`);
+          if (t === before) throw new Error("publish owner/repo not found in electron-builder.yml");
+          fs.writeFileSync(yml, t);
+          // 2. Version: <major>.<minor>.<YYYYMMDD> so every nightly is newer than the
+          //    last for the updater, with no semver prerelease tag (which would change
+          //    which update channel file electron-updater looks for).
+          const p = "packages/desktop/package.json";
+          const j = JSON.parse(fs.readFileSync(p, "utf8"));
+          const [maj, min] = j.version.split(".");
+          j.version = `${maj}.${min}.${process.env.DAY}`;
+          fs.writeFileSync(p, JSON.stringify(j, null, 2) + "\n");
+          console.log("nightly version:", j.version);
+          NODE
+          grep -n -A3 '^publish:' packages/desktop/electron-builder.yml
+        env:
+          DAY: ${{ steps.up.outputs.day }}
+
+      - name: Install dependencies
+        if: steps.up.outputs.skip != 'true'
+        working-directory: upstream
+        run: node scripts/npm-retry.mjs ci
+
+      - name: Build Linux arm64 desktop packages
+        if: steps.up.outputs.skip != 'true'
+        working-directory: upstream
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npm run build:desktop -- --publish never --linux --arm64 -c.publish.releaseType=release -c.publish.channel=latest
+
+      - name: Collect artifacts
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          mkdir out
+          cd upstream/packages/desktop/release
+          ls -la
+          cp -v *.AppImage *.deb *.rpm *.tar.gz *.blockmap latest-linux-arm64.yml ../../../../out/ 2>/dev/null || true
+          cd ../../../../out
+          test -n "$(ls *.AppImage 2>/dev/null)" || { echo "no AppImage produced"; exit 1; }
+          test -f latest-linux-arm64.yml || { echo "no latest-linux-arm64.yml (auto-update metadata)"; exit 1; }
+          sha256sum $(ls | grep -v '\.yml$' | grep -v SHA256SUMS) > SHA256SUMS.txt
+          ls -la
+
+      - name: Publish release
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          cat > notes.md <<NOTES
+          Unofficial nightly **Linux arm64 (aarch64)** build of [${UPSTREAM}](https://github.com/${UPSTREAM}) at commit \`${{ steps.up.outputs.sha }}\` ([view](https://github.com/${UPSTREAM}/commit/${{ steps.up.outputs.sha }})).
+
+          Install: AppImage (\`chmod +x\` and run), \`.deb\` (\`sudo apt install ./Paseo-*.deb\`), \`.rpm\`, or \`.tar.gz\`. Verify with \`SHA256SUMS.txt\`.
+          Installed copies auto-update from this repository's latest release.
+          NOTES
+          gh release create "${{ steps.up.outputs.tag }}" out/* \
+            -R "$GITHUB_REPOSITORY" \
+            --title "Paseo arm64 nightly ${{ steps.up.outputs.day }} (${{ steps.up.outputs.short }})" \
+            --notes-file notes.md --latest
+
+      - name: Prune old nightlies (keep the newest 14)
+        if: steps.up.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName,createdAt \
+            -q 'sort_by(.createdAt) | reverse | .[14:] | .[].tagName' |
+          while read -r tag; do
+            [ -n "$tag" ] && gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          done
