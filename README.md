@@ -1,9 +1,42 @@
-# Paseo for Linux arm64
+<p align="center">
+  <img src="assets/logo.svg" width="112" alt="Paseo arm64 logo">
+</p>
 
-Unofficial nightly [Paseo](https://github.com/getpaseo/paseo) desktop builds for **64-bit ARM (aarch64) Linux**, built from upstream `main`. Upstream only ships x86_64 for Linux ([#12137](https://github.com/getpaseo/paseo/issues/12137)).
+<h1 align="center">Paseo for Linux arm64</h1>
+
+<p align="center">
+  Unofficial nightly <a href="https://github.com/getpaseo/paseo">Paseo</a> desktop builds for 64-bit ARM (aarch64) Linux.<br>
+  Built from upstream <code>main</code>. Upstream ships Linux for x86_64 only (<a href="https://github.com/getpaseo/paseo/issues/12137">#12137</a>).
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hajnina/paseo-linux-arm64?style=flat-square&color=161616&label=release"></a>
+  <a href="../../releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/hajnina/paseo-linux-arm64/total?style=flat-square&color=8a8a8a&label=downloads"></a>
+  <a href="../../actions/workflows/nightly.yml"><img alt="Nightly build" src="https://img.shields.io/github/actions/workflow/status/hajnina/paseo-linux-arm64/nightly.yml?style=flat-square&label=nightly&color=161616"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/linux-arm64%20%7C%20aarch64-8a8a8a?style=flat-square">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-161616?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="../../releases/latest/download/Paseo-arm64.AppImage"><img alt="Download AppImage" src="https://img.shields.io/badge/Download-AppImage-161616?style=for-the-badge&logo=linux&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Download deb" src="https://img.shields.io/badge/Download-.deb-8a8a8a?style=for-the-badge&logo=debian&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Download rpm" src="https://img.shields.io/badge/Download-.rpm-8a8a8a?style=for-the-badge&logo=fedora&logoColor=white"></a>
+</p>
+
+<p align="center"><a href="https://hajnina.github.io/paseo-linux-arm64/">Website</a> · <a href="../../releases">All releases</a></p>
+
+---
 
 **For:** Snapdragon X laptops, Raspberry Pi 4/5, Asahi Linux (Apple Silicon), ARM boards (Orange Pi, Rock 5, Jetson), Ampere/Graviton servers.
 
-**Download:** [latest release](../../releases/latest) — `.AppImage`, `.deb` or `.rpm`. The app auto-updates from this repo.
+```bash
+chmod +x Paseo-arm64.AppImage && ./Paseo-arm64.AppImage   # AppImage
+sudo apt install ./Paseo-*.deb                            # Debian / Ubuntu / Raspberry Pi OS
+sudo dnf install ./Paseo-*.rpm                            # Fedora
+```
 
-**Credit:** all of it is [getpaseo/paseo](https://github.com/getpaseo/paseo) (Apache-2.0) — this only repackages their code for arm64 and is not affiliated with them. It's a best-effort workflow Claude cooked up in 5 minutes: if anything is off, [open an issue](../../issues/new) and one of my Claudes will go brr at it.
+The app auto-updates from this repo's releases.
+
+---
+
+**Credit:** all of it is [getpaseo/paseo](https://github.com/getpaseo/paseo) (Apache-2.0). This only repackages their code for arm64 and is not affiliated with them. It's a best-effort workflow Claude cooked up in 5 minutes: if anything is off, [open an issue](../../issues/new) and one of my Claudes will go brr at it.
