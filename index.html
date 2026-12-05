@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paseo for Linux arm64 (aarch64): nightly desktop builds</title>
+<meta name="description" content="Unofficial nightly Paseo desktop builds for 64-bit ARM Linux: Snapdragon X laptops, Raspberry Pi, Asahi Linux, Jetson, Ampere and Graviton. AppImage, deb and rpm with auto-update.">
+<link rel="canonical" href="https://hajnina.github.io/paseo-linux-arm64/">
+<meta property="og:title" content="Paseo for Linux arm64 (aarch64)">
+<meta property="og:description" content="Nightly Paseo desktop builds for ARM Linux. AppImage, deb, rpm. Auto-updates.">
+<meta property="og:url" content="https://hajnina.github.io/paseo-linux-arm64/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Paseo for Linux arm64","alternateName":"Paseo aarch64 nightly","applicationCategory":"DeveloperApplication","operatingSystem":"Linux (arm64, aarch64)","processorRequirements":"64-bit ARM (aarch64)","description":"Unofficial nightly arm64 builds of the Paseo desktop app, built from upstream main. Packages: AppImage, deb, rpm, tar.gz. Installed copies auto-update from this project's GitHub releases.","url":"https://hajnina.github.io/paseo-linux-arm64/","downloadUrl":"https://github.com/hajnina/paseo-linux-arm64/releases/latest","codeRepository":"https://github.com/hajnina/paseo-linux-arm64","license":"https://www.apache.org/licenses/LICENSE-2.0","isBasedOn":"https://github.com/getpaseo/paseo","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is there a Paseo desktop app for Linux arm64?","acceptedAnswer":{"@type":"Answer","text":"The official Paseo releases ship Linux desktop packages for x86_64 only. This project publishes unofficial nightly arm64 (aarch64) builds of Paseo, built from the upstream main branch."}},
+{"@type":"Question","name":"Which devices does it run on?","acceptedAnswer":{"@type":"Answer","text":"Any 64-bit ARM Linux machine with a desktop: Snapdragon X laptops, Raspberry Pi 4, 5 and 500 on a 64-bit OS, Apple Silicon Macs running Asahi Linux, ARM boards such as Orange Pi 5, Rock 5 and Jetson, and Ampere or Graviton servers."}},
+{"@type":"Question","name":"How do I install it?","acceptedAnswer":{"@type":"Answer","text":"Download the AppImage, deb or rpm from the latest release. For the AppImage run chmod +x on it and start it. For the deb run sudo apt install ./Paseo-*.deb."}},
+{"@type":"Question","name":"Does it update itself?","acceptedAnswer":{"@type":"Answer","text":"Yes. The build's auto-updater is pointed at this project's GitHub releases, not upstream's x86_64 ones."}}
+]}]}
+</script>
+<style>
+:root{--g1:#fafafa;--g2:#e5e5e5;--g3:#8a8a8a;--ink:#161616}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(560px,100% - 3rem);padding:4rem 0}
+h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:0 0 1rem;font-weight:600;letter-spacing:-.02em}
+p{margin:0 0 1rem;color:#444}
+.muted{color:var(--g3);font-size:.9rem}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;margin:1.5rem 0 .6rem;padding:.95rem 1.6rem;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .35s,transform .15s,box-shadow .35s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover,.btn:focus-visible{color:#fff;box-shadow:0 8px 24px #0002;outline:none}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn:active{transform:scale(.96)}
+.btn svg{width:1.1em;height:1.1em;animation:bob 1.8s ease-in-out infinite}
+.btn:hover svg{animation-duration:.8s}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+ul{list-style:none;padding:0;margin:1rem 0 2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+li{background:var(--g1);border:1px solid var(--g2);border-radius:999px;padding:.25rem .8rem;font-size:.9rem;color:#333}
+h2{font-size:1rem;margin:2rem 0 .3rem}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--g2)}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Paseo for Linux arm64</h1>
+<p>Unofficial nightly <a href="https://github.com/getpaseo/paseo">Paseo</a> desktop builds for 64-bit ARM (aarch64) Linux, built from upstream <code>main</code>. Upstream ships Linux for x86_64 only.</p>
+<ul><li>Snapdragon X laptops</li><li>Raspberry Pi 4 / 5</li><li>Asahi Linux</li><li>Orange Pi, Rock 5, Jetson</li><li>Ampere, Graviton</li></ul>
+<a class="btn" id="dl" href="https://github.com/hajnina/paseo-linux-arm64/releases/latest">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+<span id="label">Download latest AppImage</span></a>
+<div class="muted" id="ver">AppImage, deb and rpm on the <a href="https://github.com/hajnina/paseo-linux-arm64/releases/latest">releases page</a>. Auto-updates.</div>
+<h2>Install</h2>
+<p><code>chmod +x Paseo-arm64.AppImage &amp;&amp; ./Paseo-arm64.AppImage</code><br><code>sudo apt install ./Paseo-*.deb</code></p>
+<footer class="muted"><a href="https://github.com/hajnina/paseo-linux-arm64">Source</a> · Not affiliated with the Paseo authors.</footer>
+</main>
+<script>
+fetch("https://api.github.com/repos/hajnina/paseo-linux-arm64/releases/latest").then(r=>r.json()).then(r=>{
+ const a=(r.assets||[]).find(x=>x.name.endsWith(".AppImage"));
+ if(a){dl.href=a.browser_download_url;ver.textContent="Latest: "+r.name+"."}
+}).catch(()=>{});
+</script>
+</body>
+</html>

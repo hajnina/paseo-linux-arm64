@@ -1,0 +1,7 @@
+# Paseo for Linux arm64
+
+> Unofficial nightly arm64 (aarch64) Linux desktop builds of Paseo (github.com/getpaseo/paseo), built from upstream main. Packages: AppImage, deb, rpm, tar.gz. Auto-updates from this project's releases. For Snapdragon X laptops, Raspberry Pi 4/5, Asahi Linux, ARM boards, Ampere/Graviton.
+
+- [Latest release](https://github.com/hajnina/paseo-linux-arm64/releases/latest): download packages
+- [Source and workflow](https://github.com/hajnina/paseo-linux-arm64): nightly build workflow
+- [Upstream Paseo](https://github.com/getpaseo/paseo): the original project (x86_64 Linux only)
